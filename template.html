@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>驭沙者 · SANDSTRIDER</title>
+<style>
+@font-face{font-family:brush;src:url(data:font/ttf;base64,LOGOFONT)}
+:root{color-scheme:dark;--gold:#ffd38b;--ivory:#fff1d5;--side:max(3vw,23px);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#1c0c06;color:var(--ivory);overflow:hidden;touch-action:none;user-select:none}
+[hidden]{display:none!important}
+button{color:inherit;border:0;background:none;cursor:pointer;font:inherit;padding:0;transition:filter .18s,transform .18s,background .18s;display:flex;align-items:center;justify-content:center}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button:hover{filter:brightness(1.2);transform:translateY(-2px)}
+button:active{transform:scale(.96)}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.full{position:fixed;inset:0;width:100%;height:100%}
+#hero{background:linear-gradient(0deg,#1809038c,transparent 22%),url(data:image/jpeg;base64,HERO) 50% 50%/cover}
+#hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#19090040,transparent 56%),radial-gradient(ellipse at center,transparent 58%,#1b080031)}
+#sparks{pointer-events:none}
+nav{position:absolute;right:var(--side);top:max(4vh,env(safe-area-inset-top),20px);display:flex;gap:12px;z-index:6}
+.round{width:43px;height:43px;border:1px solid #ffdc9c77;border-radius:50%;background:#2413076b;color:#ffe9c0;backdrop-filter:blur(7px)}
+.round:hover{background:#623417aa}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#intro{position:absolute;left:24%;top:49%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:max-content;font-size:clamp(72px,min(10.6vw,18vh),206px)}
+h1{font:400 1.12em/1.15 brush;margin:0;letter-spacing:-.055em;padding:.06em .14em .07em 0;transform:rotate(-4deg) skewX(-6deg);background:linear-gradient(#fff7df 12%,#fff0c8 53%,#efae5b 94%);color:transparent;background-clip:text;filter:drop-shadow(0 6px 12px #29100066)}
+.en{display:flex;align-items:center;gap:1.25em;font:600 .123em/1.4 Georgia,serif;letter-spacing:.46em;padding-left:.46em;color:#ffd290;margin:.16em 0 3.5em}
+.en i{height:1px;width:3.7em;background:linear-gradient(90deg,transparent,#df9d52);position:relative}
+.en i:last-child{transform:rotate(180deg)}
+.en i:after{content:'';position:absolute;width:.32em;height:.32em;background:var(--gold);right:0;top:50%;transform:translateY(-50%) rotate(45deg)}
+.main,.sub{position:relative;width:100%;min-height:51px;font-weight:600;letter-spacing:.19em;gap:.85em;padding:0 1.4em;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}
+.main{color:#351907;background:linear-gradient(105deg,#ffc064,#ffdc98 46%,#f7a449);box-shadow:inset 0 0 0 2px #ffdc91}
+.main:before{content:'';position:absolute;inset:4px;border:1px solid #67390756;clip-path:inherit}
+.main svg{position:absolute;right:9%;width:1.12em;height:1.12em;stroke-width:2.4}
+#start{font-size:clamp(18px,.14em,27px);width:13.3em;height:3.02em;padding-left:1.59em}
+#how{margin-top:1.4em;font-size:clamp(14px,.102em,19px);letter-spacing:.18em;gap:.65em;text-shadow:0 1px 5px #381604;padding:.5em 1.6em}
+#how svg{width:1.5em;height:1.5em}
+footer{position:absolute;bottom:max(4.7vh,20px);left:var(--side);right:var(--side);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#ffebc6;letter-spacing:.12em;text-shadow:0 1px 4px #301200}
+footer div{display:flex;align-items:center;gap:10px}
+footer svg{color:#ffca77}
+footer b{font:500 17px/1.4 'Helvetica Neue',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#hud{pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#40150029 83%,#18090773),linear-gradient(#29110460,transparent 21%,transparent 78%,#260d0150);text-shadow:0 2px 6px #3f170aaa}
+#pos{position:absolute;top:4vh;left:var(--side);display:flex;align-items:center;gap:24px}
+#rank,#speed{font:bold italic 56px/.98 "Helvetica Neue",Arial;color:white}
+small{font:600 13px/1.3 sans-serif;letter-spacing:.15em}
+#pos strong{font-size:20px}
+#pos .divider{width:1px;height:34px;background:#fff5ca88;transform:skew(-12deg)}
+#clock{position:absolute;left:50%;top:4vh;transform:translateX(-50%);font:500 27px/1.5 "Helvetica Neue",Arial;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#map{position:absolute;width:clamp(135px,15vw,232px);height:auto;right:var(--side);top:calc(4vh + 64px);filter:drop-shadow(0 1px 4px #290b00b0)}
+#meter{position:absolute;left:var(--side);bottom:5vh}
+#bar{height:9px;width:198px;transform:skew(-22deg);background:#2b130e96;margin:11px 0;mask:repeating-linear-gradient(to right,black 0 9%,transparent 9% 10%)}
+#energy{height:100%;background:#ffcc67}
+#status{font-size:13px;letter-spacing:.14em}
+#tips{position:absolute;bottom:5vh;right:var(--side);font-size:13px;display:flex;gap:18px;transition:opacity .7s}
+kbd{border:1px solid #fff5df99;border-radius:4px;padding:4px 7px;background:#361b0d61;font:600 12px sans-serif;display:inline-block;margin-right:5px}
+#count,#toast{position:absolute;top:34%;width:100%;text-align:center;font:bold italic 104px/1 Arial;color:#ffefc6;text-shadow:0 4px 18px #440e008c}
+#toast{top:21%;font:600 18px/1.3 sans-serif;letter-spacing:.18em}
+#labels{position:absolute;inset:0;overflow:hidden}
+.badge{position:absolute;transform:translate(-50%,-100%);padding:4px 9px;font:500 12px sans-serif;letter-spacing:.08em;background:#30190ca8;border-radius:3px;white-space:nowrap}
+.badge:after{content:'';position:absolute;bottom:-5px;left:calc(50% - 5px);border:solid 5px transparent;border-top-color:#30190ca8;border-bottom-width:0}
+#guide{position:absolute;transform:translate(-50%,-100%);font:600 14px Arial;text-align:center;color:white;letter-spacing:.04em;filter:drop-shadow(0 2px 3px #662200)}
+#guide svg{display:block;margin:0 auto;width:34px;height:27px;color:#fff3bf;stroke-width:3}
+#panel{z-index:5;display:grid;place-items:center;background:#1b0b036b;backdrop-filter:blur(8px);padding:14px}
+article{width:min(408px,100%);background:linear-gradient(150deg,#44220ef5,#1b0d08f7);padding:35px 38px;border:1px solid #f2ad6066;box-shadow:0 18px 80px #16060080;text-align:center;position:relative;max-height:94vh;overflow-y:auto}
+h2{font-size:29px;font-weight:600;letter-spacing:.16em;margin:4px 0 22px}
+#details{margin-bottom:24px;line-height:1.7;color:#fce2bd;font-size:15px}
+#details p{margin:0 0 18px;text-align:left}
+#details div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffdb951c;padding:8px 0}
+#details b{color:#ffd08c;letter-spacing:.04em}
+.sub{margin-top:10px;background:#ffbb6210;border:1px solid #ffd69544;min-height:46px}
+#touch{display:none;position:absolute;left:4vw;right:4vw;bottom:max(5vh,env(safe-area-inset-bottom));justify-content:space-between;pointer-events:none}
+#touch div{display:flex;gap:13px;align-items:end}
+#touch button{width:68px;height:68px;border-radius:50%;border:1px solid #ffecbf99;background:#35150063;pointer-events:auto;font-size:16px;font-weight:600}
+#touch svg{width:32px;height:32px}
+#touch button.down{color:#391d0b;background:var(--gold)}
+@media(pointer:coarse),(max-width:700px){#touch{display:flex}#tips{display:none}#meter{left:50%;transform:translateX(-50%);text-align:center;bottom:4vh}#speed{font-size:34px}#bar{width:125px;margin:6px auto}nav{gap:7px}.round{width:35px;height:35px}#pos{gap:12px}#rank{font-size:38px}#clock{font-size:21px}#status{font-size:11px}}
+@media(max-aspect-ratio:1/1){#hero{background-position:82% 50%}#hero:after{background:linear-gradient(0deg,#170903 0%,#1c0b04db 15%,transparent 65%)}#intro{top:68%;left:50%;font-size:min(22vw,12vh)}.en{margin-bottom:2.7em}footer{font-size:11px}footer b{font-size:13px}footer div{gap:6px}#clock{top:calc(4vh + 46px);left:var(--side);transform:none;font-size:18px}#map{width:116px;top:calc(4vh + 48px)}#touch button{width:58px;height:58px;font-size:14px}#touch div{gap:8px}#meter{bottom:calc(6vh + 78px)}#bar{width:150px}#toast{top:25%}}
+@media(max-height:540px){#intro{font-size:16vh}#start{font-size:15px;min-height:40px;height:40px}#how{margin-top:.6em;font-size:13px}.en{margin-bottom:2.6em}footer{font-size:11px;bottom:12px}footer b{font-size:12px}nav{top:14px}#map{top:58px;width:102px}#touch button{width:54px;height:54px;font-size:14px}article{padding:14px 26px}h2{font-size:22px;margin:2px 0 8px}#details{margin:6px 0 10px;font-size:13px}#details div{padding:4px 0}.main,.sub{min-height:38px}#status{display:none}}
+
+#types{display:flex;align-items:center;position:relative;padding:0;border-bottom:1px solid #ffc77552;gap:1.75em;font-size:clamp(15px,.107em,22px);margin-bottom:1.45em}
+#types button{letter-spacing:.09em;position:relative;font-weight:500;padding:.6em .1em .8em;color:#f6d9b9bd;text-shadow:0 1px 4px #391700}
+#types button[aria-selected=true]{color:var(--gold);font-weight:700}
+#types button[aria-selected=true]:after{content:"";height:2px;background:var(--gold);position:absolute;bottom:-1px;left:0;right:0;box-shadow:0 0 10px #ff9b3daa}
+#intro{top:48.8%}
+.en{margin-bottom:2em}
+#intro #how{margin-top:.9em}
+#hud{color:#fff8e5}
+#pos{gap:1.3em}#pos>div{text-shadow:0 2px 7px #33160091}
+#pos small{font-weight:500;color:#fff3da}
+#pos #metric{font:bold italic 28px/1.2 Arial}
+#hud #pos #units{font:italic 20px Arial}
+#leader{position:absolute;top:calc(4vh + 64px);right:var(--side);font-size:13px;line-height:1.7;letter-spacing:.05em;background:linear-gradient(100deg,#1a0b036e,#1a0b0330);min-width:151px;padding:6px 9px;backdrop-filter:blur(4px);border-left:1px solid #ffebbd7a}
+#leader div{display:grid;grid-template-columns:1.7em 1fr 3em;align-items:center;padding:0 5px}
+#leader b{text-align:right;font:600 14px 'Helvetica Neue',Arial}
+#leader i{font-size:11px;opacity:.86}
+#leader .mine{background:#ffc87530;color:#ffdc8c}
+#hud.arena #map{width:154px;left:var(--side);top:calc(4vh + 76px);opacity:.9}
+#feed{position:absolute;right:var(--side);top:calc(4vh + 265px);font-size:13px;text-align:right;line-height:2.2}
+#feed span{padding:4px 8px;background:#1c100788;border-radius:2px}
+#skills{position:absolute;display:flex;right:var(--side);bottom:5vh;gap:16px;align-items:center}
+.skill{width:76px;height:76px;background:#29180880;position:relative;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;letter-spacing:.08em;text-shadow:0 1px 4px black}
+.skill:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffcc7b var(--arc,100%),#ffdb963d 0%);mask:radial-gradient(closest-side,transparent 93%,#000 95%)}
+.skill em{font:600 11px Arial;color:var(--gold);letter-spacing:.08em}
+.skill.active{background:#a54c17c9;box-shadow:0 0 16px #ffda78a8}
+#tips{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:4vh;font-size:12px}
+#tip{position:absolute;top:16%;left:0;right:0;text-align:center;font-size:15px;letter-spacing:.075em;transition:opacity .5s}
+#tip span{background:linear-gradient(90deg,transparent,#3c1d0780 18% 82%,transparent);display:inline-block;padding:7px 3.5em}
+#toast{top:26%;font-weight:bold;text-shadow:0 1px 5px #431b07}
+#veil{pointer-events:none;box-shadow:inset 0 0 100px 15px #9e240ad1;opacity:0}
+#hud.clean,body.clean nav{display:none}
+#hud.clean{display:block;background:transparent}
+#hud.clean>*{display:none}
+#hud.clean #touch{display:none}
+#hud:not(.arena) #leader,#hud:not(.arena) #feed{display:none}
+#touch [data-key="KeyE"]{width:50px;height:50px;font-size:14px;position:absolute;bottom:84px;right:0}
+#touch button.pending{opacity:.43}
+#game{cursor:grab}#game:active{cursor:grabbing}
+#panel{z-index:9}
+#details small{letter-spacing:.045em;line-height:1.65}
+#details p{line-height:1.8}
+#details kbd{line-height:1}
+#panel article{overscroll-behavior:contain;touch-action:pan-y}
+button#resumeHud{position:fixed;right:22px;top:22px;width:42px;height:42px;background:#210e0578;border-radius:50%}
+@media(max-width:1090px){#tips{display:none}#skills{gap:10px}.skill{height:63px;width:63px}#hud.arena #map{width:125px}}
+@media(pointer:coarse),(max-width:700px){#skills{display:none}#leader{min-width:108px;font-size:11px;line-height:1.56;padding:4px 3px;top:calc(4vh + 48px)}#leader div{grid-template-columns:1.35em 1fr 2.6em}#leader b{font-size:11px}#feed{top:calc(4vh + 201px)}#pos{gap:12px}#pos #metric{font-size:22px}}
+@media(max-aspect-ratio:1/1){#intro{top:68%;font-size:min(22vw,12vh)}#tip{top:29%;font-size:12px}#tip span{padding:7px 2em}#toast{top:35%;font-size:15px}#hud.arena #map{width:99px;top:calc(4vh + 80px)}#leader{min-width:103px}#feed{display:none}#pos #metric{font-size:19px}#pos small{font-size:11px}#pos #rank{font-size:32px}#pos{gap:9px}#pos #units{font-size:14px}#count{top:42%;font-size:72px}#touch [data-key="KeyE"]{bottom:72px}#types{font-size:14px}#intro .en{margin-bottom:1.65em}}
+@media(max-height:540px){#intro{font-size:14vh;top:46%}.en{margin-bottom:1.2em}#intro #how{margin-top:.36em}#types{font-size:13px;margin-bottom:.8em}#leader{top:58px}#leader div:nth-child(n+5):not(.mine),#feed{display:none}#tip{font-size:12px}#hud.arena #map{width:99px;top:67px}#touch [data-key="KeyE"]{width:42px;height:42px;bottom:64px}#count{font-size:68px}#toast{font-size:14px;top:30%}}
+#count{top:23%;font-size:clamp(54px,10vh,96px)}
+#hud.arena #map{width:clamp(108px,12vw,175px)}
+body[data-mode=race] button#resumeHud{width:32px;height:32px}
+@media(max-aspect-ratio:1/1){#count{top:34%}}
+#combo{position:absolute;left:var(--side);top:46%;padding:4px 20px 5px 10px;font:600 14px sans-serif;color:#ffe4a7;text-shadow:0 1px 5px #432105;background:linear-gradient(90deg,#36140492,transparent);border-left:2px solid #ffd175;letter-spacing:.05em}
+#guide.cargo{color:#ffefab;background:linear-gradient(90deg,transparent,#4f240590,transparent);white-space:nowrap;padding:0 17px}
+#guide.cargo svg{height:19px}
+@media(max-width:680px){#combo{top:37%;font-size:12px;padding:4px}#guide{font-size:11px;padding:1px}}
+body[data-mode=loading] #home,body[data-mode=loading] nav{pointer-events:none}
+body[data-mode=loading] #start svg{display:none}
+body[data-mode=loading] #start:after{content:"";position:absolute;right:9%;width:.9em;height:.9em;border:2px solid #74391958;border-top-color:#401a08;border-radius:50%;animation:spin .8s infinite linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:960px) and (min-aspect-ratio:1/1){#intro{left:25%}}
+@media(max-width:700px) and (min-aspect-ratio:1/1){#intro{left:26%}}
+#skills .skill{pointer-events:auto}
+#skills .skill.down{background:#a54c1799}
+@media(max-width:840px) and (min-aspect-ratio:1/1){#intro{left:26.3%}#types{font-size:14px}#start{font-size:16px}}
+@media(max-height:410px) and (max-width:740px){#types{font-size:12px}#start{font-size:14px}}
+</style></head>
+<body data-mode="home">
+<canvas class="full" id="game"></canvas>
+<main id="home" class="full">
+<div class="full" id="hero"></div><canvas class="full" id="sparks"></canvas>
+<section id="intro">
+<h1>驭沙者</h1>
+<div class="en"><i></i>SANDSTRIDER<i></i></div>
+<div id="types" role="tablist" aria-label="游戏模式"><button role="tab" data-mode="arena" aria-selected="true">沙海乱斗</button><button role="tab" data-mode="race">峡谷竞速</button><button role="tab" data-mode="free">自由骑行</button></div>
+<button class="main" id="start">开始游戏<svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7"/></svg></button>
+<button id="how"><svg viewBox="0 0 28 24"><path d="M8 5h12q4 0 5 6l1 5q0 6-5 3l-4-4h-6l-4 4q-5 3-5-3l1-5q1-6 5-6zM7 10h5m-2.5-2.5v5M18 11v.3m3-3v.3"/></svg>操作指南</button>
+</section>
+<footer><div><svg viewBox="0 0 24 24"><path d="M6 3h12v5c0 9-12 9-12 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v5m-5 1h10"/></svg><span id="record">最高得分</span><b id="best">—</b></div><div><svg viewBox="0 0 24 24"><path d="m1 19 9-15 8 15H1zm14-5 3-5 5 10h-5M7 9l3 2 2-3"/></svg><span id="summary">8 骑竞技　·　150 秒</span></div></footer>
+</main>
+<nav><button class="round" id="view" aria-label="切换视角 (C)" title="切换视角 (C)" hidden><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v11H2V8q0-2 1-2Z"/><circle cx="12" cy="12.5" r="4"/></svg></button>
+<button class="round" id="sound" aria-label="音效" title="音效 (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button class="round" id="full" aria-label="全屏" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button class="round" id="pause" aria-label="暂停 (Esc)" title="暂停 (Esc)" hidden><svg viewBox="0 0 24 24" style="stroke-width:3"><path d="M8 5v14m8-14v14"/></svg></button></nav>
+<div class="full" id="hud" hidden>
+<div id="labels"></div>
+<div id="combo" hidden></div><div id="guide"><span></span><svg viewBox="0 0 30 25"><path d="m3 6 12 7L27 6M3 14l12 7 12-7"/></svg></div>
+<div id="pos"><div><b id="rank">1</b> <strong id="units">/ 6</strong></div><div class="divider"></div><div><small id="metricTitle">得分</small><br><strong id="metric">0</strong></div></div>
+<div id="leader"></div><div id="feed"></div><div id="tip"><span></span></div><div id="clock"></div><canvas width="440" height="370" id="map"></canvas>
+<div id="meter"><b id="speed">0</b> <small>KM/H</small><div id="bar"><div id="energy"></div></div><div id="status">冲刺能量</div></div>
+<div id="tips"><span><kbd>A</kbd><kbd>D</kbd>转向</span><span><kbd>S</kbd>减速</span><span><kbd>C</kbd>视角</span><span><kbd>V</kbd>隐藏界面</span></div>
+<div id="skills"><button data-action="KeyE" title="潜沙 (E)" id="dive" class="skill">潜沙<em>E</em></button><button data-action="Space" title="转向时按住漂移 (空格)" class="skill" id="drift">漂移<em>SPACE</em></button><button data-action="KeyW" title="按住冲刺 (W)" class="skill" id="boost">冲刺<em>W</em></button></div>
+<div id="count"></div><div id="toast"></div>
+<div id="touch"><div><button data-key="KeyA" aria-label="左转"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button data-key="KeyD" aria-label="右转"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><div><button data-key="KeyE">潜沙</button><button data-key="Space">漂移</button><button data-key="KeyW">冲刺</button></div></div>
+</div>
+<div class="full" id="veil"></div><button id="resumeHud" hidden aria-label="恢复界面"><svg viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button><div id="panel" class="full" hidden><article><h2 id="title"></h2><div id="details"></div><button class="main" id="primary"></button><button class="sub" id="again">重新开始</button><button class="sub" id="back">返回主界面</button></article></div>
+<!--APP--></body></html>

@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.log
+*.zip
+*.mp4
+*.dat
+*.wav
+assets/rumble/
+assets/breach/
