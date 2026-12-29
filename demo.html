@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驭沙者 · 29 秒实机演示</title>
+<meta name="description" content="骑着巨型沙虫在沙丘间漂移、潜行和竞速。观看《驭沙者》三种模式与五种视角的实机演示。">
+<meta property="og:image" content="https://saber-kurama.github.io/sandstrider/screenshots/ride.jpg">
+<style>
+@font-face{font-family:brush;src:url(assets/logo.ttf)}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;color:#ffedd2;background:radial-gradient(ellipse at 70% 18%,#47250e,#1a0e08 54%,#0e0806);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(92vw,1280px,calc((100svh - 155px)*16/9));min-width:min(92vw,440px);padding:1.2rem 0}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+h1{font:400 clamp(34px,5vw,52px)/1 brush;margin:0 0 0 -.04em}
+h1 small{font:600 12px Georgia;letter-spacing:.3em;color:#efbb83;vertical-align:middle}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0d0603;box-shadow:0 14px 55px #0902008c;outline:1px solid #eda85854;margin:18px 0}
+a{color:#ffd89c;text-decoration:none}
+a:hover{filter:brightness(1.25);text-decoration:underline}
+header a{padding:8px 22px;background:linear-gradient(110deg,#ffdc94,#efaa5e);color:#361904;font-weight:650;letter-spacing:.08em;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+footer{color:#e9cfb6;font-size:14px}
+@media(max-width:570px){h1 small{display:none}footer{font-size:13px}header a{padding:6px 14px}}
+@media(max-height:460px) and (orientation:landscape){main{min-width:0;width:min(94vw,calc((100svh - 82px)*16/9));padding:5px 0}video{margin:7px 0}h1{font-size:27px}header a{padding:3px 14px;font-size:13px}footer{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>驭沙者 <small>SANDSTRIDER</small></h1><a href="./">开始游戏 ›</a></header>
+<video controls playsinline autoplay muted preload="metadata" poster="screenshots/ride.jpg" aria-label="驭沙者三种模式实机演示" src="media/sandstrider.mp4"></video>
+<footer><span>实机演示　00:29</span><a href="media/sandstrider.mp4" download>下载视频 · 720p ↓</a></footer>
+</main>
+</body>
+</html>

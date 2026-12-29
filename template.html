@@ -140,6 +140,13 @@ body[data-mode=loading] #start:after{content:"";position:absolute;right:9%;width
 #skills .skill.down{background:#a54c1799}
 @media(max-width:840px) and (min-aspect-ratio:1/1){#intro{left:26.3%}#types{font-size:14px}#start{font-size:16px}}
 @media(max-height:410px) and (max-width:740px){#types{font-size:12px}#start{font-size:14px}}
+.menu-links{display:flex;align-items:baseline;justify-content:center}
+#intro .menu-links #how,#demo{padding:.55em .85em;letter-spacing:.1em}
+#demo{display:flex;align-items:center;gap:.65em;position:relative;color:inherit;font-size:clamp(14px,.102em,19px);text-shadow:0 1px 5px #381604;text-decoration:none}
+#demo:before{content:"";position:absolute;left:0;height:1.1em;width:1px;background:#ffc77366}
+#demo svg{width:1.33em;height:1.5em}
+#demo:hover{color:#ffce8a}
+@media(max-height:540px){#demo{font-size:13px}}
 </style></head>
 <body data-mode="home">
 <canvas class="full" id="game"></canvas>
@@ -150,7 +157,8 @@ body[data-mode=loading] #start:after{content:"";position:absolute;right:9%;width
 <div class="en"><i></i>SANDSTRIDER<i></i></div>
 <div id="types" role="tablist" aria-label="游戏模式"><button role="tab" data-mode="arena" aria-selected="true">沙海乱斗</button><button role="tab" data-mode="race">峡谷竞速</button><button role="tab" data-mode="free">自由骑行</button></div>
 <button class="main" id="start">开始游戏<svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7"/></svg></button>
-<button id="how"><svg viewBox="0 0 28 24"><path d="M8 5h12q4 0 5 6l1 5q0 6-5 3l-4-4h-6l-4 4q-5 3-5-3l1-5q1-6 5-6zM7 10h5m-2.5-2.5v5M18 11v.3m3-3v.3"/></svg>操作指南</button>
+<div class="menu-links"><button id="how"><svg viewBox="0 0 28 24"><path d="M8 5h12q4 0 5 6l1 5q0 6-5 3l-4-4h-6l-4 4q-5 3-5-3l1-5q1-6 5-6zM7 10h5m-2.5-2.5v5M18 11v.3m3-3v.3"/></svg>操作指南</button>
+<a id="demo" hidden href="demo.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4Z" fill="currentColor" stroke-width="1"/></svg>实机演示</a></div>
 </section>
 <footer><div><svg viewBox="0 0 24 24"><path d="M6 3h12v5c0 9-12 9-12 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v5m-5 1h10"/></svg><span id="record">最高得分</span><b id="best">—</b></div><div><svg viewBox="0 0 24 24"><path d="m1 19 9-15 8 15H1zm14-5 3-5 5 10h-5M7 9l3 2 2-3"/></svg><span id="summary">8 骑竞技　·　150 秒</span></div></footer>
 </main>

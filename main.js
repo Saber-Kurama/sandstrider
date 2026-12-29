@@ -171,7 +171,9 @@ function full(){if(document.fullscreenElement)document.exitFullscreen();else doc
 for(const [id,fn] of Object.entries({start,how:guide,pause,sound:audio,full,view:toggleView,again:start,resumeHud:()=>hide(false),back:()=>mode==='paused'&&race.free?finish():state('home')}))$(id).onclick=fn
 $('sound').setAttribute('aria-pressed',snd.on)
 state('home')
+show('demo',location.protocol==='https:'||location.protocol==='http:')
 document.addEventListener('keydown',e=>{
+ if(e.target.id==='demo')return
  if(e.ctrlKey||e.metaKey||e.altKey||mode==='loading')return
  if(mode!=='race'&&e.target.tagName==='BUTTON'&&(e.code==='Enter'||e.code==='Space'))return
  const k=e.code
