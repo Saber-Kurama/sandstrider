@@ -2,11 +2,9 @@
 
 骑上巨型沙虫，贴着沙丘漂移，潜入沙下躲避截击，再破沙冲刺。
 
-**[在线试玩](https://saber-kurama.github.io/sandstrider/)** · **[观看 29 秒实机演示](https://saber-kurama.github.io/sandstrider/demo.html)** · [下载单文件版](https://github.com/Saber-Kurama/sandstrider/raw/refs/heads/main/index.html)
+**[在线试玩](https://saber-kurama.github.io/sandstrider/)** · [下载单文件版](https://github.com/Saber-Kurama/sandstrider/raw/refs/heads/main/index.html)
 
-[![驭沙者实机片段，点击播放完整视频](media/gameplay.gif)](https://saber-kurama.github.io/sandstrider/demo.html)
-
-点击动图观看完整演示，或[下载 MP4](https://github.com/Saber-Kurama/sandstrider/raw/refs/heads/main/media/sandstrider.mp4)（720p，30 帧，含游戏音效）。
+[![驭沙者游戏封面](assets/hero.jpg)](https://saber-kurama.github.io/sandstrider/)
 
 用支持 WebGL 2 的浏览器打开 `index.html` 即可开始。游戏、字体、封面和声音都已嵌入这个文件。无需安装依赖或连接网络。首次生成场景可能需要几秒钟。
 
